@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Tools</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 30px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+    }
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      color: #ffcc00;
+    }
+    .tool {
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      padding: 25px;
+      margin: 25px 0;
+      border-radius: 16px;
+      background-color: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(5px);
+    }
+    .tool:nth-child(even) {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    h2 {
+      color: #00ffff;
+      margin-bottom: 15px;
+    }
+    label, input, textarea, select, button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    button {
+      background: linear-gradient(45deg, #1de9b6, #1dc4e9);
+      color: #000;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: linear-gradient(45deg, #00bfa5, #00acc1);
+    }
+    textarea {
+      resize: vertical;
+    }
+    .qr-code-canvas {
+      margin-top: 15px;
+      background-color: white;
+      padding: 10px;
+      border-radius: 8px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 200px;
+    }
+    .result {
+      margin-top: 12px;
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Student Toolbox</h1>
+
+    <div class="tool">
+      <h2>QR Code Generator</h2>
+      <input id="qrInput" type="text" placeholder="Enter text or URL">
+      <button onclick="generateQR()">Generate QR Code</button>
+      <canvas id="qrCanvas" class="qr-code-canvas"></canvas>
+      <p id="qrResult" class="result"></p>
+    </div>
+
+    <div class="tool">
+      <h2>BMI Calculator</h2>
+      <input id="weight" type="number" placeholder="Weight (kg)">
+      <input id="height" type="number" placeholder="Height (cm)">
+      <button onclick="calcBMI()">Calculate BMI</button>
+      <p id="bmiResult" class="result"></p>
+    </div>
+
+    <div class="tool">
+      <h2>Word Counter</h2>
+      <textarea id="wordInput" rows="4" placeholder="Enter text..."></textarea>
+      <button onclick="countWords()">Count Words</button>
+      <p id="wordCountResult" class="result"></p>
+    </div>
+
+    <div class="tool">
+      <h2>Unit Converter (cm to inches)</h2>
+      <input id="cm" type="number" placeholder="Enter cm">
+      <button onclick="convertUnit()">Convert</button>
+      <p id="unitResult" class="result"></p>
+    </div>
+
+    <div class="tool">
+      <h2>Loan EMI Calculator</h2>
+      <input id="loan" type="number" placeholder="Loan Amount">
+      <input id="rate" type="number" placeholder="Annual Interest Rate %">
+      <input id="time" type="number" placeholder="Loan Tenure (years)">
+      <button onclick="calcEMI()">Calculate EMI</button>
+      <p id="emiResult" class="result"></p>
+    </div>
+
+    <div class="tool">
+      <h2>Password Generator</h2>
+      <input id="passLength" type="number" placeholder="Password Length">
+      <button onclick="generatePassword()">Generate</button>
+      <p id="password" class="result"></p>
+    </div>
+
+    <div class="tool">
+      <h2>Percentage Calculator</h2>
+      <input id="marksObtained" type="number" placeholder="Marks Obtained">
+      <input id="totalMarks" type="number" placeholder="Total Marks">
+      <button onclick="calcPercentage()">Calculate</button>
+      <p id="percentageResult" class="result"></p>
+    </div>
+
+    <div class="tool">
+      <h2>Grade to GPA Converter</h2>
+      <select id="grade">
+        <option value="A+">A+</option>
+        <option value="A">A</option>
+        <option value="B+">B+</option>
+        <option value="B">B</option>
+        <option value="C">C</option>
+        <option value="F">F</option>
+      </select>
+      <button onclick="convertGPA()">Convert</button>
+      <p id="gpaResult" class="result"></p>
+    </div>
+
+    <div class="tool">
+      <h2>Typing Speed Tester</h2>
+      <textarea id="typingBox" placeholder="Start typing here..." onfocus="startTimer()" onblur="stopTimer()"></textarea>
+      <p id="typingResult" class="result"></p>
+    </div>
+
+    <div class="tool">
+      <h2>Reminder Notepad</h2>
+      <textarea id="notepad" placeholder="Write your notes..."></textarea>
+      <button onclick="saveNote()">Save</button>
+      <p id="noteStatus" class="result"></p>
+    </div>
+
+    <div class="tool">
+      <h2>Text to PDF</h2>
+      <textarea id="pdfText" rows="6" placeholder="Enter text to convert to PDF..."></textarea>
+      <button onclick="downloadPDF()">Download PDF</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    const { jsPDF } = window.jspdf;
+
+    function generateQR() {
+      const data = document.getElementById("qrInput").value.trim();
+      const canvas = document.getElementById("qrCanvas");
+      const result = document.getElementById("qrResult");
+      if (!data) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        result.innerText = "Please enter text or a URL.";
+        return;
+      }
+      result.innerText = "";
+      QRCode.toCanvas(canvas, data, function (error) {
+        if (error) {
+          console.error(error);
+          result.innerText = "Failed to generate QR code.";
+        }
+      });
+    }
+
+    function calcBMI() {
+      const w = parseFloat(document.getElementById("weight").value);
+      const h = parseFloat(document.getElementById("height").value) / 100;
+      const result = document.getElementById("bmiResult");
+      if (isNaN(w) || isNaN(h) || h === 0) {
+        result.innerText = "Please enter valid weight and height.";
+        return;
+      }
+      const bmi = w / (h * h);
+      result.innerText = "Your BMI is: " + bmi.toFixed(2);
+    }
+
+    function countWords() {
+      const text = document.getElementById("wordInput").value.trim();
+      const words = text === "" ? 0 : text.split(/\s+/).length;
+      document.getElementById("wordCountResult").innerText = "Word Count: " + words;
+    }
+
+    function convertUnit() {
+      const cm = parseFloat(document.getElementById("cm").value);
+      const result = document.getElementById("unitResult");
+      if (isNaN(cm)) {
+        result.innerText = "Please enter a valid length in cm.";
+        return;
+      }
+      const inches = cm / 2.54;
+      result.innerText = `${cm} cm = ${inches.toFixed(2)} inches`;
+    }
+
+    function calcEMI() {
+      const p = parseFloat(document.getElementById("loan").value);
+      let r = parseFloat(document.getElementById("rate").value);
+      let n = parseFloat(document.getElementById("time").value);
+      const result = document.getElementById("emiResult");
+      if (isNaN(p) || isNaN(r) || isNaN(n) || p <= 0 || r < 0 || n <= 0) {
+        result.innerText = "Please enter valid loan details.";
+        return;
+      }
+      r = r / 12 / 100;
+      n = n * 12;
+      const emi = r === 0 ? (p / n) : (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      result.innerText = `Monthly EMI: ₹${emi.toFixed(2)}`;
+    }
+
+    function generatePassword() {
+      const length = parseInt(document.getElementById("passLength").value);
+      const result = document.getElementById("password");
+      if (isNaN(length) || length <= 0) {
+        result.innerText = "Please enter a valid password length.";
+        return;
+      }
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()-_=+[]{}|;:,.<>?";
+      let pass = "";
+      for (let i = 0; i < length; i++) {
+        pass += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      result.innerText = "Generated Password: " + pass;
+    }
+
+    function calcPercentage() {
+      const obtained = parseFloat(document.getElementById("marksObtained").value);
+      const total = parseFloat(document.getElementById("totalMarks").value);
+      const result = document.getElementById("percentageResult");
+      if (isNaN(obtained) || isNaN(total) || total <= 0 || obtained < 0 || total < 0 || obtained > total) {
+        result.innerText = "Please enter valid marks.";
+        return;
+      }
+      const percent = (obtained / total) * 100;
+      result.innerText = "Percentage: " + percent.toFixed(2) + "%";
+    }
+
+    function convertGPA() {
+      const grade = document.getElementById("grade").value;
+      const mapping = {"A+": 4.0, "A": 3.7, "B+": 3.3, "B": 3.0, "C": 2.0, "F": 0};
+      document.getElementById("gpaResult").innerText = "GPA: " + mapping[grade];
+    }
+
+    let startTime;
+    let typingTimer;
+    function startTimer() {
+      if (!startTime) {
+        startTime = new Date();
+        document.getElementById("typingResult").innerText = "Typing...";
+      }
+      clearTimeout(typingTimer);
+    }
+    function stopTimer() {
+      typingTimer = setTimeout(() => {
+        if (!startTime) return;
+        const text = document.getElementById("typingBox").value;
+        const words = text.trim().split(/\s+/).filter(word => word.length > 0).length;
+        const duration = (new Date() - startTime) / 60000;
+        const speed = duration > 0 ? Math.round(words / duration) : 0;
+        document.getElementById("typingResult").innerText = `Typing Speed: ${speed} WPM (${words} words in ${duration.toFixed(2)} minutes)`;
+        startTime = null;
+      }, 1000);
+    }
+
+    function saveNote() {
+      const note = document.getElementById("notepad").value;
+      localStorage.setItem("studentNote", note);
+      document.getElementById("noteStatus").innerText = "Note saved locally.";
+    }
+
+    window.onload = () => {
+      const saved = localStorage.getItem("studentNote");
+      if (saved) document.getElementById("notepad").value = saved;
+    };
+
+    function downloadPDF() {
+      const doc = new jsPDF();
+      const text = document.getElementById("pdfText").value;
+      if (!text) {
+        alert("Please enter text to convert to PDF.");
+        return;
+      }
+      const lines = doc.splitTextToSize(text, 180);
+      doc.text(lines, 10, 10);
+      doc.save("document.pdf");
+    }
+  </script>
+</body>
+</html>
